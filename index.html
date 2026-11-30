@@ -1099,10 +1099,10 @@
         { id: "trap", name: "trap", max: 10, cost: (n) => ({ wood: 10 + n * 10 }) },
         { id: "cart", name: "cart", max: 1, cost: () => ({ wood: 30 }) },
         { id: "hut", name: "hut", max: 20, cost: (n) => ({ wood: 100 + n * 50 }) },
-        { id: "lodge", name: "lodge", max: 1, cost: () => ({ wood: 200, fur: 10, meat: 5 }) },
+        { id: "lodge", name: "lodge", max: 1, cost: () => ({ wood: 200, fur: 10, Raw Meat: 5 }) },
         { id: "trading post", name: "trading post", max: 1, cost: () => ({ wood: 400, fur: 100 }) },
         { id: "tannery", name: "tannery", max: 1, cost: () => ({ wood: 500, fur: 50 }) },
-        { id: "smokehouse", name: "smokehouse", max: 1, cost: () => ({ wood: 600, meat: 50 }) },
+        { id: "smokehouse", name: "smokehouse", max: 1, cost: () => ({ wood: 600, Raw Meat: 50 }) },
         { id: "workshop", name: "workshop", max: 1, cost: () => ({ wood: 800, leather: 100, scales: 10 }) },
         { id: "steelworks", name: "steelworks", max: 1, cost: () => ({ wood: 1500, iron: 100, coal: 100 }) },
         { id: "armoury", name: "armoury", max: 1, cost: () => ({ wood: 3000, steel: 100, sulphur: 50 }) }
@@ -1138,8 +1138,8 @@
       ];
 
       const STORE_ORDER = [
-        "wood", "fur", "meat", "scales", "teeth", "leather", "bait", "torch",
-        "cloth", "Cooked Meat", "iron", "coal", "sulphur", "steel", "bullets",
+        "wood", "fur", "Raw Meat", "scales", "teeth", "leather", "bait", "torch",
+        "cloth", "Cooked Raw Meat", "iron", "coal", "sulphur", "steel", "bullets",
         "energy cell", "alien alloy", "compass",
         "waterskin", "cask", "water tank", "rucksack", "wagon", "convoy",
         "l armour", "i armour", "s armour", "bone spear", "iron sword", "steel sword", "rifle"
@@ -1147,13 +1147,13 @@
 
       const JOBS = [
         { id: "gatherer", name: "gatherer", req: null, prod: { wood: 1 } },
-        { id: "hunter", name: "hunter", req: "lodge", prod: { fur: 0.5, meat: 0.5 } },
-        { id: "trapper", name: "trapper", req: null, prod: { meat: -1, bait: 1 } },
+        { id: "hunter", name: "hunter", req: "lodge", prod: { fur: 0.5, Raw Meat: 0.5 } },
+        { id: "trapper", name: "trapper", req: null, prod: { Raw Meat: -1, bait: 1 } },
         { id: "tanner", name: "tanner", req: "tannery", prod: { fur: -5, leather: 1 } },
-        { id: "charcutier", name: "charcutier", req: "smokehouse", prod: { meat: -5, wood: -5, "Cooked Meat": 1 } },
-        { id: "iron miner", name: "iron miner", reqBuilding: "iron_mine", prod: { "Cooked Meat": -1, iron: 1 } },
-        { id: "coal miner", name: "coal miner", reqBuilding: "coal_mine", prod: { "Cooked Meat": -1, coal: 1 } },
-        { id: "sulphur miner", name: "sulphur miner", reqBuilding: "sulphur_mine", prod: { "Cooked Meat": -1, sulphur: 1 } },
+        { id: "charcutier", name: "charcutier", req: "smokehouse", prod: { Raw Meat: -5, wood: -5, "Cooked Raw Meat": 1 } },
+        { id: "iron miner", name: "iron miner", reqBuilding: "iron_mine", prod: { "Cooked Raw Meat": -1, iron: 1 } },
+        { id: "coal miner", name: "coal miner", reqBuilding: "coal_mine", prod: { "Cooked Raw Meat": -1, coal: 1 } },
+        { id: "sulphur miner", name: "sulphur miner", reqBuilding: "sulphur_mine", prod: { "Cooked Raw Meat": -1, sulphur: 1 } },
         { id: "steelworker", name: "steelworker", req: "steelworks", prod: { iron: -1, coal: -1, steel: 1 } },
         { id: "armourer", name: "armourer", req: "armoury", prod: { steel: -1, sulphur: -1, bullets: 1 } }
       ];
@@ -1176,14 +1176,14 @@
             ? {
                 wood: 420,
                 fur: 550,
-                meat: 240,
+                Raw Meat: 240,
                 scales: 45,
                 teeth: 55,
                 leather: 85,
                 bait: 18,
                 torch: 6,
                 cloth: 14,
-                "Cooked Meat": 35,
+                "Cooked Raw Meat": 35,
                 iron: 30,
                 coal: 20,
                 steel: 10,
@@ -1230,7 +1230,7 @@
             weapon: midGame ? "bone spear" : "fists",
             waterCap: midGame ? 20 : 10,
             bagCap: midGame ? 25 : 10,
-            supplies: { water: midGame ? 15 : 10, "Cooked Meat": 6, torch: midGame ? 2 : 0, bullets: 0 },
+            supplies: { water: midGame ? 15 : 10, "Cooked Raw Meat": 6, torch: midGame ? 2 : 0, bullets: 0 },
             pockets: {},
             hp: midGame ? 15 : 10,
             maxHp: midGame ? 15 : 10,
@@ -1436,7 +1436,7 @@
           lodge: "the hunting lodge stands in the clearing.",
           "trading post": "now the nomads have a place to set up shop, they might stick around a while.",
           tannery: "tannery goes up quick, on the edge of the village.",
-          smokehouse: "should fix the meat, before it spoils.",
+          smokehouse: "should fix the Raw Meat, before it spoils.",
           workshop: "builder says she could make finer things, if she had the tools.",
           steelworks: "a cloud of black smoke rises above the village.",
           armoury: "armoury is ready to forge munitions for the dusty path."
@@ -1507,12 +1507,12 @@
 
         const mult = traps + baitBonus;
         addStore("fur", Math.max(1, Math.floor(mult * 1.5)));
-        addStore("meat", Math.max(1, Math.floor(mult * 1.2)));
+        addStore("Raw Meat", Math.max(1, Math.floor(mult * 1.2)));
         if (Math.random() < 0.45) addStore("scales", Math.max(1, Math.floor(traps / 3)));
         if (Math.random() < 0.45) addStore("teeth", Math.max(1, Math.floor(traps / 3)));
         if (Math.random() < 0.25) addStore("cloth", 1);
 
-        notify("the traps contain bits of meat, scattered teeth, scraps of fur, tattered cloth and strange scales.");
+        notify("the traps contain bits of Raw Meat, scattered teeth, scraps of fur, tattered cloth and strange scales.");
         triggerCooldown("btn-traps", 5);
         renderAll();
       });
@@ -1535,7 +1535,7 @@
 
       // ---------- DUSTY PATH & EXPEDITION LOGIC ----------
       const SUPPLY_WEIGHTS = {
-        "Cooked Meat": 1,
+        "Cooked Raw Meat": 1,
         torch: 1,
         bullets: 0.2
       };
@@ -1579,7 +1579,7 @@
 
       $("btn-embark").addEventListener("click", () => {
         const exp = state.expedition;
-        const packable = ["Cooked Meat", "torch", "bullets"];
+        const packable = ["Cooked Raw Meat", "torch", "bullets"];
         for (const item of packable) {
           const avail = Math.floor(state.stores[item] || 0);
           if ((exp.supplies[item] || 0) > avail) {
@@ -1649,12 +1649,12 @@
           }
         }
 
-        // Consume Cooked Meat every 3 steps
+        // Consume Cooked Raw Meat every 3 steps
         exp.foodCounter++;
         if (exp.foodCounter >= 3) {
           exp.foodCounter = 0;
-          if ((exp.pockets["Cooked Meat"] || 0) > 0) {
-            exp.pockets["Cooked Meat"]--;
+          if ((exp.pockets["Cooked Raw Meat"] || 0) > 0) {
+            exp.pockets["Cooked Raw Meat"]--;
           } else {
             exp.hp -= 2;
             notify("starvation gnaws at your stomach.");
@@ -1746,7 +1746,7 @@
             title: "An Old House",
             desc: "an overgrown house, half-collapsed into the earth.",
             enterText: "search inside",
-            loot: { "Cooked Meat": 4, cloth: 3, torch: 2 }
+            loot: { "Cooked Raw Meat": 4, cloth: 3, torch: 2 }
           },
           I: {
             title: "An Iron Mine",
@@ -1767,7 +1767,7 @@
             desc: "yellow crust coats the jagged rocks around bubbling pools.",
             enterText: "scout the swamp",
             unlockMine: "sulphur_mine",
-            loot: { sulphur: 10, teeth: 5, "Cooked Meat": 2 }
+            loot: { sulphur: 10, teeth: 5, "Cooked Raw Meat": 2 }
           },
           F: {
             title: "A Forgotten Battlefield",
@@ -1810,10 +1810,10 @@
 
       function triggerRandomCombat() {
         const enemies = [
-          { name: "A Snarling Beast", desc: "a snarling beast leaps out of the underbrush", glyph: "R", hp: 5, dmg: 1, loot: { fur: 2, meat: 2, teeth: 1 } },
-          { name: "A Gaunt Man", desc: "a gaunt man approaches with wild eyes", glyph: "M", hp: 7, dmg: 2, loot: { cloth: 2, "Cooked Meat": 2, teeth: 1 } },
-          { name: "A Huge Lizard", desc: "a scaled lizard hisses from the rocks", glyph: "L", hp: 9, dmg: 2, loot: { scales: 4, meat: 3 } },
-          { name: "A Feral Wanderer", desc: "a tattered figure lunges from behind a boulder", glyph: "W", hp: 11, dmg: 3, loot: { iron: 2, bullets: 5, "Cooked Meat": 2 } }
+          { name: "A Snarling Beast", desc: "a snarling beast leaps out of the underbrush", glyph: "R", hp: 5, dmg: 1, loot: { fur: 2, Raw Meat: 2, teeth: 1 } },
+          { name: "A Gaunt Man", desc: "a gaunt man approaches with wild eyes", glyph: "M", hp: 7, dmg: 2, loot: { cloth: 2, "Cooked Raw Meat": 2, teeth: 1 } },
+          { name: "A Huge Lizard", desc: "a scaled lizard hisses from the rocks", glyph: "L", hp: 9, dmg: 2, loot: { scales: 4, Raw Meat: 3 } },
+          { name: "A Feral Wanderer", desc: "a tattered figure lunges from behind a boulder", glyph: "W", hp: 11, dmg: 3, loot: { iron: 2, bullets: 5, "Cooked Raw Meat": 2 } }
         ];
         const enemy = enemies[Math.floor(Math.random() * enemies.length)];
         notify(enemy.desc);
@@ -1873,9 +1873,9 @@
               <span class="cooldown-bar"></span>
               <span class="btn-label">${atk.usesBullet && !hasBullets ? "punch" : atk.label}</span>
             </button>
-            <button class="adr-btn" id="btn-eat-meat">
+            <button class="adr-btn" id="btn-eat-Raw Meat">
               <span class="cooldown-bar"></span>
-              <span class="btn-label">eat meat</span>
+              <span class="btn-label">eat Raw Meat</span>
             </button>
           </div>
         `);
@@ -1911,17 +1911,17 @@
           triggerCooldown("btn-attack", 1.35);
         };
 
-        $("btn-eat-meat").onclick = () => {
-          if (isOnCooldown("btn-eat-meat") || !combatState) return;
-          if ((exp.pockets["Cooked Meat"] || 0) <= 0) return;
-          exp.pockets["Cooked Meat"]--;
+        $("btn-eat-Raw Meat").onclick = () => {
+          if (isOnCooldown("btn-eat-Raw Meat") || !combatState) return;
+          if ((exp.pockets["Cooked Raw Meat"] || 0) <= 0) return;
+          exp.pockets["Cooked Raw Meat"]--;
           const heal = Math.min(8, exp.maxHp - exp.hp);
           exp.hp += heal;
           SoundFX.heal();
           spawnCombatFloater("player-combatant", `+${heal}`);
           updateCombatHP();
           renderWorldMap();
-          triggerCooldown("btn-eat-meat", 1.9);
+          triggerCooldown("btn-eat-Raw Meat", 1.9);
         };
       }
 
@@ -2201,7 +2201,7 @@
         const waterCount = Math.min(exp.supplies.water || 0, waterCap);
         exp.supplies.water = waterCount;
 
-        const packableItems = ["Cooked meat", "torch", "bullets"];
+        const packableItems = ["Cooked Raw Meat", "torch", "bullets"];
         let rowsHtml = `
           <div class="supply-row">
             <span>armour</span>
@@ -2227,7 +2227,7 @@
           const avail = Math.floor(state.stores[item] || 0);
           if ((exp.supplies[item] || 0) > avail) exp.supplies[item] = avail;
           const cnt = exp.supplies[item] || 0;
-          if (avail <= 0 && cnt <= 0 && item !== "Cooked meat") continue;
+          if (avail <= 0 && cnt <= 0 && item !== "Cooked Raw Meat") continue;
 
           const itemW = SUPPLY_WEIGHTS[item] || 1;
           const canAdd = free >= itemW && cnt < avail;
@@ -2374,13 +2374,13 @@
           const h = state.workers.hunter || 0;
           if (h > 0) {
             addStore("fur", h * 0.5);
-            addStore("Raw meat", h * 0.5);
+            addStore("Raw Raw Meat", h * 0.5);
           }
 
           const tr = state.workers.trapper || 0;
           for (let i = 0; i < tr; i++) {
-            if ((state.stores.meat || 0) >= 1) {
-              spend({ Raw Meat: 1 });
+            if ((state.stores.Raw Meat || 0) >= 1) {
+              spend({ Raw Raw Meat: 1 });
               addStore("bait", 1);
             }
           }
@@ -2395,32 +2395,32 @@
 
           const ch = state.workers.charcutier || 0;
           for (let i = 0; i < ch; i++) {
-            if ((state.stores.meat || 0) >= 5 && (state.stores.wood || 0) >= 5) {
-              spend({ Raw Meat: 5, wood: 5 });
-              addStore("Cooked meat", 1);
+            if ((state.stores.Raw Meat || 0) >= 5 && (state.stores.wood || 0) >= 5) {
+              spend({ Raw Raw Meat: 5, wood: 5 });
+              addStore("Cooked Raw Meat", 1);
             }
           }
 
           const im = state.workers["iron miner"] || 0;
           for (let i = 0; i < im; i++) {
-            if ((state.stores["Cooked meat"] || 0) >= 1) {
-              spend({ "Cooked meat": 1 });
+            if ((state.stores["Cooked Raw Meat"] || 0) >= 1) {
+              spend({ "Cooked Raw Meat": 1 });
               addStore("iron", 1);
             }
           }
 
           const cm = state.workers["Coal miner"] || 0;
           for (let i = 0; i < cm; i++) {
-            if ((state.stores["Cooked meat"] || 0) >= 1) {
-              spend({ "Cooked meat": 1 });
+            if ((state.stores["Cooked Raw Meat"] || 0) >= 1) {
+              spend({ "Cooked Raw Meat": 1 });
               addStore("coal", 1);
             }
           }
 
           const sm = state.workers["Sulphur miner"] || 0;
           for (let i = 0; i < sm; i++) {
-            if ((state.stores["Cooked meat"] || 0) >= 1) {
-              spend({ "Cooked meat": 1 });
+            if ((state.stores["Cooked Raw Meat"] || 0) >= 1) {
+              spend({ "Cooked Raw Meat": 1 });
               addStore("Sulphur", 1);
             }
           }
@@ -2559,7 +2559,7 @@
         state = createDefaultState(true);
         $("notifications").innerHTML = "";
         notify("the fire is roaring.");
-        notify("the traps contain bits of meat, scattered teeth, scraps of fur, tattered cloth and strange scales.");
+        notify("the traps contain bits of Raw Meat, scattered teeth, scraps of fur, tattered cloth and strange scales.");
         notify("dry brush and dead branches litter the forest floor.");
         notify("the room is hot.");
         switchTab("room");
